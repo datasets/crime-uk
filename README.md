@@ -2,17 +2,17 @@
 
 UK Crime data. This is consolidation of, pointers to, and scripts for, data
 from various sources, primarily the UK Government site at
-<http://police.uk/data>.
+http://police.uk/data.
 
 ## Forces Info
 
 See data/forces.csv and a GDocs version:
-<https://docs.google.com/spreadsheet/ccc?key=0Aon3JiuouxLUdHNQRGFWQzFRS21fWlV1bzhuSjlJSVE#gid=0>
+https://docs.google.com/spreadsheet/ccc?key=0Aon3JiuouxLUdHNQRGFWQzFRS21fWlV1bzhuSjlJSVE#gid=0
 
 ### Population Data
 
 Police Force area population numbers from the Home Office:
-<http://www.homeoffice.gov.uk/publications/science-research-statistics/research-statistics/crime-research/population-estimates/pfa-la-pop-house-nos-xls>
+http://www.homeoffice.gov.uk/publications/science-research-statistics/research-statistics/crime-research/population-estimates/pfa-la-pop-house-nos-xls
 
 ## Stats format
 
@@ -63,4 +63,3 @@ Month,Reported by,Falls within,Easting,Northing,Location,Outcome type
 2012-08,Avon and Somerset Constabulary,Avon and Somerset Constabulary,,,No location,Offender given a caution
 2012-08,Avon and Somerset Constabulary,Avon and Somerset Constabulary,375327,164974,On or near Johnstone Street,Offender given a caution
 </pre>
-
