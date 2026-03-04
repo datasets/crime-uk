@@ -1,0 +1,39 @@
+name: Update crime-uk dataset
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Refresh force metadata
+        run: |
+          npm run scrapelinks
+          npm run scrapeforces
+
+      - name: Commit and push if changed
+        run: |
+          git config --global user.email "actions@users.noreply.github.com"
+          git config --global user.name "Automated commit"
+          git diff --quiet && echo "No changes to commit" || (
+            git add data/ cache/linklist.json &&
+            git commit -m "Automated commit" &&
+            git push origin main
+          )

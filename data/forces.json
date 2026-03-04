@@ -1,0 +1,178 @@
+[
+  {
+    "id": "avon-and-somerset",
+    "label": "Avon and Somerset Constabulary"
+  },
+  {
+    "id": "bedfordshire",
+    "label": "Bedfordshire Police"
+  },
+  {
+    "id": "cambridgeshire",
+    "label": "Cambridgeshire Constabulary"
+  },
+  {
+    "id": "cheshire",
+    "label": "Cheshire Constabulary"
+  },
+  {
+    "id": "city-of-london",
+    "label": "City of London Police"
+  },
+  {
+    "id": "cleveland",
+    "label": "Cleveland Police"
+  },
+  {
+    "id": "cumbria",
+    "label": "Cumbria Constabulary"
+  },
+  {
+    "id": "derbyshire",
+    "label": "Derbyshire Constabulary"
+  },
+  {
+    "id": "devon-and-cornwall",
+    "label": "Devon & Cornwall Police"
+  },
+  {
+    "id": "dorset",
+    "label": "Dorset Police"
+  },
+  {
+    "id": "durham",
+    "label": "Durham Constabulary"
+  },
+  {
+    "id": "essex",
+    "label": "Essex Police"
+  },
+  {
+    "id": "gloucestershire",
+    "label": "Gloucestershire Constabulary"
+  },
+  {
+    "id": "greater-manchester",
+    "label": "Greater Manchester Police"
+  },
+  {
+    "id": "gwent",
+    "label": "Gwent Police"
+  },
+  {
+    "id": "hampshire",
+    "label": "Hampshire Constabulary"
+  },
+  {
+    "id": "dyfed-powys",
+    "label": "Dyfed-Powys Police"
+  },
+  {
+    "id": "hertfordshire",
+    "label": "Hertfordshire Constabulary"
+  },
+  {
+    "id": "humberside",
+    "label": "Humberside Police"
+  },
+  {
+    "id": "kent",
+    "label": "Kent Police"
+  },
+  {
+    "id": "lancashire",
+    "label": "Lancashire Constabulary"
+  },
+  {
+    "id": "leicestershire",
+    "label": "Leicestershire Police"
+  },
+  {
+    "id": "lincolnshire",
+    "label": "Lincolnshire Police"
+  },
+  {
+    "id": "merseyside",
+    "label": "Merseyside Police"
+  },
+  {
+    "id": "metropolitan",
+    "label": "Metropolitan Police Service"
+  },
+  {
+    "id": "norfolk",
+    "label": "Norfolk Constabulary"
+  },
+  {
+    "id": "north-wales",
+    "label": "North Wales Police"
+  },
+  {
+    "id": "north-yorkshire",
+    "label": "North Yorkshire Police"
+  },
+  {
+    "id": "northamptonshire",
+    "label": "Northamptonshire Police"
+  },
+  {
+    "id": "northumbria",
+    "label": "Northumbria Police"
+  },
+  {
+    "id": "nottinghamshire",
+    "label": "Nottinghamshire Police"
+  },
+  {
+    "id": "northern-ireland",
+    "label": "Police Service of Northern Ireland"
+  },
+  {
+    "id": "south-wales",
+    "label": "South Wales Police"
+  },
+  {
+    "id": "south-yorkshire",
+    "label": "South Yorkshire Police"
+  },
+  {
+    "id": "staffordshire",
+    "label": "Staffordshire Police"
+  },
+  {
+    "id": "suffolk",
+    "label": "Suffolk Constabulary"
+  },
+  {
+    "id": "surrey",
+    "label": "Surrey Police"
+  },
+  {
+    "id": "sussex",
+    "label": "Sussex Police"
+  },
+  {
+    "id": "thames-valley",
+    "label": "Thames Valley Police"
+  },
+  {
+    "id": "warwickshire",
+    "label": "Warwickshire Police"
+  },
+  {
+    "id": "west-mercia",
+    "label": "West Mercia Police"
+  },
+  {
+    "id": "west-midlands",
+    "label": "West Midlands Police"
+  },
+  {
+    "id": "west-yorkshire",
+    "label": "West Yorkshire Police"
+  },
+  {
+    "id": "wiltshire",
+    "label": "Wiltshire Police"
+  }
+]

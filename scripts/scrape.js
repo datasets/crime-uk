@@ -2,23 +2,22 @@ var fs     = require('fs');
 var path = require('path');
 var spawn = require('child_process').spawn;
 
-var jsdom  = require('jsdom');
 var request = require('request');
 var csv = require('csv');
 
 
-var linklist = 'http://police.uk/data';
+var linklist = 'https://www.police.uk/data';
 var outlistfp = 'cache/linklist.json';
 var zipsdir = 'cache/zip';
 var csvdir = 'cache/csv';
 
-if (!path.existsSync('cache')) {
+if (!fs.existsSync('cache')) {
   fs.mkdirSync('cache');
 }
-if (!path.existsSync(zipsdir)) {
+if (!fs.existsSync(zipsdir)) {
   fs.mkdirSync(zipsdir);
 }
-if (!path.existsSync(csvdir)) {
+if (!fs.existsSync(csvdir)) {
   fs.mkdirSync(csvdir);
 }
 
@@ -26,75 +25,69 @@ function scrapeLinkList() {
   var out = {
     'streets': [],
     'neighbourhoods': [],
+    'forces': [],
     'outcomes': []
   };
-  jsdom.env({
-    html: linklist,
-    scripts: [
-      'http://code.jquery.com/jquery.js'
-    ],
-    done: function(errors, window) {
-      var $ = window.$;
-      // street files
-      $('#downloads .months table tr td:nth-child(2) a').each(function(idx, elem) {
-        out['streets'].push( $(elem).attr('href') );
-      });
-      // neighbourhoods files
-      $('#downloads .months table tr td:nth-child(3) a').each(function(idx, elem) {
-        out['neighbourhoods'].push( $(elem).attr('href') );
-      });
-      // not interested in outcomes atm (final column)
-
-      $('#downloads .months table').first().find('tr').slice(1).each(function(idx, elem) {
-        var obj = {
-          id: $(elem).find('th').first().text(),
-          Label: $($(elem).find('td a')[1]).attr('href').split('/')[6].slice(8).replace('-neighbourhood.zip', '')
-        }
-        out['forces'].push(obj);
-      });
-      out['forces'].push({
-        id: 'btp',
-        label: 'British Transport Police'
-      });
-
-      // now save
-      fs.writeFile(outlistfp, JSON.stringify(out, null, 2), function(err) {
-        console.log('JSON saved to ' + outlistfp);
-      });
-      fs.writeFile('data/forces.json', JSON.stringify(out['forces'], null, 2), function(err) {
-        console.log('Forces data written');
-      });
+  fetchForces(function(err, forces) {
+    if (err) {
+      console.error(err);
+      return;
     }
+    out['forces'] = forces;
+    fs.writeFile(outlistfp, JSON.stringify(out, null, 2), function(writeErr) {
+      if (writeErr) {
+        console.error(writeErr);
+        return;
+      }
+      console.log('JSON saved to ' + outlistfp);
+    });
+    fs.writeFile('data/forces.json', JSON.stringify(out['forces'], null, 2), function(writeErr) {
+      if (writeErr) {
+        console.error(writeErr);
+        return;
+      }
+      console.log('Forces data written');
+    });
   });
 }
 
 function scrapeForces() {
-  var out = {
-    'forces': []
-  };
-  jsdom.env({
-    html: linklist,
-    scripts: [
-      'http://code.jquery.com/jquery.js'
-    ],
-    done: function(errors, window) {
-      // now save
-      var writer = csv().to.path('data/forces.csv');
-      writer.write(['id', 'label']);
-
-      var $ = window.$;
-      $('#downloads .months table').first().find('tr').slice(1).each(function(idx, elem) {
-        var obj = [
-          $($(elem).find('td a')[1]).attr('href').split('/')[6].slice(8).replace('-neighbourhood.zip', ''),
-          $(elem).find('th').first().text()
-        ];
-        writer.write(obj);
-      });
-     writer.write([ 
-        'btp',
-        'British Transport Police'
-      ]);
+  fetchForces(function(err, forces) {
+    if (err) {
+      console.error(err);
+      return;
     }
+    var rows = ['id,label'];
+    forces.forEach(function(force) {
+      var label = String(force.label || '').replace(/"/g, '""');
+      rows.push(force.id + ',"' + label + '"');
+    });
+    fs.writeFileSync('data/forces.csv', rows.join('\n') + '\n');
+    console.log('Forces CSV written');
+  });
+}
+
+function fetchForces(cb) {
+  request({
+    url: 'https://data.police.uk/api/forces',
+    json: true,
+    timeout: 60000
+  }, function(err, res, body) {
+    if (err) {
+      cb(err);
+      return;
+    }
+    if (!res || res.statusCode !== 200 || !Array.isArray(body)) {
+      cb(new Error('Failed to fetch forces from data.police.uk API'));
+      return;
+    }
+    var forces = body.map(function(force) {
+      return {
+        id: force.id,
+        label: force.name
+      };
+    });
+    cb(null, forces);
   });
 }
 
@@ -192,21 +185,19 @@ function consolidateZipToCsv() {
 }
 
 // Set up Projections for OSGB36 => WGS84 conversion
-var proj4js = require('proj4js');
+var proj4js = require('proj4');
 // hat-tip to Peter Hicks for providing the conversion spec
 // http://blog.poggs.com/2010/09/converting-osgb36-eastingsnorthings-to-wgs84-longitudelatitude-in-ruby/
-proj4js.defs["OSGB36"]="+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +datum=OSGB36 +units=m +no_defs";
-var srcproj = new proj4js.Proj('OSGB36');
+proj4js.defs("OSGB36", "+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +datum=OSGB36 +units=m +no_defs");
 
 // eastingsnorthing must be an array (easting, northing)
 // :return: [lon, lat]
 var convertEastingNorthingToLonLat = function(eastingnorthing) {
   var eastingnorthing = [ parseInt(eastingnorthing[0]), parseInt(eastingnorthing[1]) ];
   if (eastingnorthing[0]) {
-    var point = new proj4js.Point(eastingnorthing);
-    var out = proj4js.transform(srcproj, proj4js.WGS84, point);
+    var out = proj4js('OSGB36', 'WGS84', eastingnorthing);
     // 5 decimal places is ~1m accuracy
-    return [round(out.x,6), round(out.y,6)];
+    return [round(out[0],6), round(out[1],6)];
   } else {
     return null;
   }
@@ -294,7 +285,7 @@ var _csvFilePathFromLink = function(link) {
 args = process.argv.splice(2);
 
 if (args.length == 0) {
-  console.log('Commands are: fixtures | rebuild_db | load ');
+  console.log('Commands are: scrapelinks | scrapezip | scrapeforces | consolidate | stats');
   return;
 }
 if (args.length >= 2) {
@@ -303,6 +294,8 @@ if (args.length >= 2) {
 
 if (args[0] == 'scrapelinks') {
   scrapeLinkList();
+} else if (args[0] == 'scrapezip') {
+  scrapeZip();
 } else if (args[0] == 'scrapeforces') {
   scrapeForces();
 } else if (args[0] == 'consolidate') {
@@ -310,4 +303,3 @@ if (args[0] == 'scrapelinks') {
 } else if (args[0] == 'stats') {
   computeStats();
 }
-
