@@ -1,0 +1,17 @@
+{
+  "name": "crime-uk-dataset",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "scrapelinks": "node scripts/scrape.js scrapelinks",
+    "scrapezip": "node scripts/scrape.js scrapezip",
+    "scrapeforces": "node scripts/scrape.js scrapeforces",
+    "consolidate": "node scripts/scrape.js consolidate",
+    "stats": "node scripts/scrape.js stats"
+  },
+  "dependencies": {
+    "csv": "0.4.6",
+    "proj4": "2.15.0",
+    "request": "2.88.2"
+  }
+}
