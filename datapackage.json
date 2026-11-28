@@ -47,5 +47,11 @@
       }
     }
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }
