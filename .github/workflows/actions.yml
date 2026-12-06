@@ -28,6 +28,8 @@ jobs:
           npm run scrapelinks
           npm run scrapeforces
 
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+
       - name: Commit and push if changed
         run: |
           git config --global user.email "actions@users.noreply.github.com"
