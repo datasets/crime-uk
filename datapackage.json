@@ -1,7 +1,7 @@
 {
   "name": "crime-uk",
-  "title": "UK Crime Data",
-  "description": "UK crime-related data and force metadata sourced primarily from police.uk.",
+  "title": "UK police forces (police.uk)",
+  "description": "The 44 police forces that publish crime data on police.uk: 39 in England, four in Wales and the Police Service of Northern Ireland. Each force's police.uk identifier and full name, refreshed monthly from the police.uk API.",
   "profile": "data-package",
   "licenses": [
     {
