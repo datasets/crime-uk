@@ -1,3 +1,4 @@
 .*.swp
 cache/*
+!cache/linklist.json
 node_modules/*

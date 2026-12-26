@@ -1,7 +1,7 @@
 {
   "name": "crime-uk",
   "title": "UK police forces (police.uk)",
-  "description": "The 44 police forces that publish crime data on police.uk: 39 in England, four in Wales and the Police Service of Northern Ireland. Each force's police.uk identifier and full name, refreshed monthly from the police.uk API.",
+  "description": "The 44 territorial police forces listed on police.uk: 39 in England, four in Wales and the Police Service of Northern Ireland. Each force's police.uk identifier and full name, checked every month against the police.uk API. Scottish forces and the British Transport Police are not in the list.",
   "profile": "data-package",
   "licenses": [
     {
@@ -12,14 +12,8 @@
   ],
   "sources": [
     {
-      "name": "UK Police Data",
-      "path": "http://police.uk/data",
-      "title": "Police.uk data"
-    },
-    {
-      "name": "Home Office population estimates",
-      "path": "http://www.homeoffice.gov.uk/publications/science-research-statistics/research-statistics/crime-research/population-estimates/pfa-la-pop-house-nos-xls",
-      "title": "Police force area population estimates"
+      "title": "data.police.uk API, list of forces",
+      "path": "https://data.police.uk/docs/method/forces/"
     }
   ],
   "resources": [
@@ -34,11 +28,13 @@
         "fields": [
           {
             "name": "id",
-            "type": "string"
+            "type": "string",
+            "description": "Identifier used in police.uk web addresses, downloads and API calls"
           },
           {
             "name": "label",
-            "type": "string"
+            "type": "string",
+            "description": "Full name of the force"
           }
         ],
         "missingValues": [
@@ -53,5 +49,71 @@
     "refresh": "annual",
     "workflow": ".github/workflows/actions.yml"
   },
-  "status": "monitored"
+  "status": "monitored",
+  "views": [
+    {
+      "name": "police-or-constabulary",
+      "title": "Twelve of the 44 forces still call themselves a constabulary",
+      "description": "Number of forces by the word used in their name on police.uk.",
+      "resources": [
+        "forces"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 140,
+        "transform": [
+          {
+            "calculate": "indexof(datum.label, 'Constabulary') >= 0 ? 'Constabulary' : 'Police'",
+            "as": "kind"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "forces"
+              }
+            ],
+            "groupby": [
+              "kind"
+            ]
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "kind",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "forces",
+            "type": "quantitative",
+            "axis": {
+              "title": "Number of forces",
+              "tickMinStep": 1
+            }
+          },
+          "tooltip": [
+            {
+              "field": "kind",
+              "type": "nominal",
+              "title": "Name"
+            },
+            {
+              "field": "forces",
+              "type": "quantitative",
+              "title": "Forces"
+            }
+          ]
+        },
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        }
+      }
+    }
+  ]
 }

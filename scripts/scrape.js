@@ -70,6 +70,7 @@ function scrapeForces() {
 function fetchForces(cb) {
   request({
     url: 'https://data.police.uk/api/forces',
+    headers: {'User-Agent': 'datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)'},
     json: true,
     timeout: 60000
   }, function(err, res, body) {
