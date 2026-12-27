@@ -1,7 +1,7 @@
 {
   "name": "crime-uk",
   "title": "UK police forces (police.uk)",
-  "description": "The 44 territorial police forces listed on police.uk: 39 in England, four in Wales and the Police Service of Northern Ireland. Each force's police.uk identifier and full name, checked every month against the police.uk API. Scottish forces and the British Transport Police are not in the list.",
+  "description": "Twelve of the UK's local police forces still call themselves a constabulary. The 44 territorial police forces listed on police.uk: 39 in England, four in Wales and the Police Service of Northern Ireland. Each force's police.uk identifier and full name, checked every month against the police.uk API. Scottish forces and the British Transport Police are not in the list.",
   "profile": "data-package",
   "licenses": [
     {

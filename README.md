@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/crime-uk"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-The 44 territorial police forces listed on police.uk: 39 in England, four in Wales and the Police Service of Northern Ireland. Each force's police.uk identifier and full name, checked every month against the police.uk API. Scottish forces and the British Transport Police are not in the list.
+Twelve of the UK's local police forces still call themselves a constabulary. The 44 territorial police forces listed on police.uk: 39 in England, four in Wales and the Police Service of Northern Ireland. Each force's police.uk identifier and full name, checked every month against the police.uk API. Scottish forces and the British Transport Police are not in the list.
 
 This package does not hold crime figures. Use the identifiers to get them from [data.police.uk](https://data.police.uk/), which has street-level crimes, outcomes and stop and search records by force and month as [downloads](https://data.police.uk/data/) and through an [API](https://data.police.uk/docs/). The columns in those files are explained on its [about page](https://data.police.uk/about/).
 
